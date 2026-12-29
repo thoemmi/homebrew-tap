@@ -1,28 +1,28 @@
 class PsuctlPreview < Formula
   desc "Control programmable bench power supplies over USB serial"
   homepage "https://github.com/thoemmi/PsuCtl"
-  version "0.2"
+  version "0.3"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/thoemmi/tap"
-    manifest_sha256 "959716c2c9b89936d92dfb5b7f5e91757edddf927ebfc25569893509497b30a0"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "3f729ec360c109ec72c76cc5509db0220b05e3adb7dc7b1044acd64edcb2b6ff"
-    sha256 cellar: :any_skip_relocation, tahoe:        "d2c2a2d5630cf71972ddd3af6db5a5698ebc751c16a86a7ca241eff851d3c78c"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "c7044c7f8e11f6cb919abe2d4ecfd2a8039e4d79f88cf09fade0b995c19dfee4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "8c7596584dcf9300f7ea6764dd35e8a02aea08cb0118a280b8a85801ca6721ed"
+    manifest_sha256 "a9c6eda5dcad88368c7933be3f808ce9170f22a3c5e7f865af9c825c462d55f8"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "469d3673c230f346204e795bb87d8ad2414e03f07cd0de33ccae0bb980d39f70"
+    sha256 cellar: :any_skip_relocation, tahoe:        "bf9adc6c9c36c13607b2114f6a8602e751498826a650185fd37b6a478e32e3d9"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "4fd57fd96de9491e2dd4c005790dd868efd395332aa909da6b6b4d99179c240c"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "81561270d741c7073a84e5f1a99ed933019e66f45e646ba268a88ac3de7e3bc5"
   end
 
   on_macos do
     preserve_rpath
 
     on_arm do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.2/psuctl-v0.2-osx-arm64.tar.gz"
-      sha256 "ada4f17d412955ac3c803fb87c369352d3c5e7a208f6ad3574bf269848536d5f"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-osx-arm64.tar.gz"
+      sha256 "5f867a0901c0ac100012b65806d4d0e7602c0ef79d2a9cd70bec5df8b1ccd34d"
     end
     on_intel do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.2/psuctl-v0.2-osx-x64.tar.gz"
-      sha256 "af3e73e37173d063a9a01051d5fdd594ac333b2df3fe715a6f177fd01c225734"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-osx-x64.tar.gz"
+      sha256 "2c0ee8af1a1aad04abf59e0b51e56c6c76803e67486a44ca6d5045e9ae81eeaf"
     end
   end
 
@@ -30,12 +30,12 @@ class PsuctlPreview < Formula
     depends_on "icu4c"
 
     on_arm do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.2/psuctl-v0.2-linux-arm64.tar.gz"
-      sha256 "ad727d9c1b2e40f34768acac61ad7c5975ff0414f9d697d0ec5a838e572ea261"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-linux-arm64.tar.gz"
+      sha256 "5fb570673f54e8ce06238f112caec812f1b58d0ed0891b20b398f2d211f301cb"
     end
     on_intel do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.2/psuctl-v0.2-linux-x64.tar.gz"
-      sha256 "f0036451d78f673a15ec17c2e436fc3347630ff8c125ef2bc727f29ae8cbba5b"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-linux-x64.tar.gz"
+      sha256 "62dd3e3f7379565b79062214a97617fb0fd459d185b75e52107879316d78c02c"
     end
   end
 
@@ -87,6 +87,6 @@ class PsuctlPreview < Formula
     shell_output("#{bin}/#{name} ports")
 
     # Opening a missing port loads the native serial library without using hardware.
-    shell_output("#{bin}/#{name} measure #{testpath}/missing-port 2>&1", 1)
+    shell_output("#{bin}/#{name} measure --port #{testpath}/missing-port 2>&1", 1)
   end
 end
