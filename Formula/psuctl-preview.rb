@@ -1,28 +1,28 @@
 class PsuctlPreview < Formula
   desc "Control programmable bench power supplies over USB serial"
   homepage "https://github.com/thoemmi/PsuCtl"
-  version "0.3"
+  version "0.4"
   license "MIT"
 
   bottle do
     root_url "https://ghcr.io/v2/thoemmi/tap"
-    manifest_sha256 "a9c6eda5dcad88368c7933be3f808ce9170f22a3c5e7f865af9c825c462d55f8"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "469d3673c230f346204e795bb87d8ad2414e03f07cd0de33ccae0bb980d39f70"
-    sha256 cellar: :any_skip_relocation, tahoe:        "bf9adc6c9c36c13607b2114f6a8602e751498826a650185fd37b6a478e32e3d9"
-    sha256 cellar: :any_skip_relocation, arm64_linux:  "4fd57fd96de9491e2dd4c005790dd868efd395332aa909da6b6b4d99179c240c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "81561270d741c7073a84e5f1a99ed933019e66f45e646ba268a88ac3de7e3bc5"
+    manifest_sha256 "b39cd76c66c4a5fea4a670e09368c8b55063e412723f4668a6049ab105a9b185"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:  "2a5c67392bcd485e45adb45f4572d8347e7fe2577a9ec06eb50a868bafbe6752"
+    sha256 cellar: :any_skip_relocation, tahoe:        "eae5d6c59384ae3919c8e46f16181df2f5fef8d1569dd5e138ce9b233884095a"
+    sha256 cellar: :any_skip_relocation, arm64_linux:  "eb46cb7c53cebb7bc8d59d9b2b8f4f14f9e833a587509683d960d65fa6c08da4"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "592aa5ec1c49da44fb2f569e97539c2b5c2332de03d838fdfd2f89b17827fb82"
   end
 
   on_macos do
     preserve_rpath
 
     on_arm do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-osx-arm64.tar.gz"
-      sha256 "5f867a0901c0ac100012b65806d4d0e7602c0ef79d2a9cd70bec5df8b1ccd34d"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.4/psuctl-v0.4-osx-arm64.tar.gz"
+      sha256 "57623cf002b25711fbe6f58ed43e1a6b7c66212e293b01976a4b4304d7463021"
     end
     on_intel do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-osx-x64.tar.gz"
-      sha256 "2c0ee8af1a1aad04abf59e0b51e56c6c76803e67486a44ca6d5045e9ae81eeaf"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.4/psuctl-v0.4-osx-x64.tar.gz"
+      sha256 "bf2981968c671d1fe94b8e3cb93fcb9d399b3b09326332a242c108990866eb25"
     end
   end
 
@@ -30,12 +30,12 @@ class PsuctlPreview < Formula
     depends_on "icu4c"
 
     on_arm do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-linux-arm64.tar.gz"
-      sha256 "5fb570673f54e8ce06238f112caec812f1b58d0ed0891b20b398f2d211f301cb"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.4/psuctl-v0.4-linux-arm64.tar.gz"
+      sha256 "3df920e32e4eef1280addb3a15d7ee45c4b41a562faf641151e2afe4c36f11db"
     end
     on_intel do
-      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.3/psuctl-v0.3-linux-x64.tar.gz"
-      sha256 "62dd3e3f7379565b79062214a97617fb0fd459d185b75e52107879316d78c02c"
+      url "https://github.com/thoemmi/PsuCtl/releases/download/v0.4/psuctl-v0.4-linux-x64.tar.gz"
+      sha256 "3aa0d1906d405d2b2c57b98a7f5c8a6830247174f3a42f8ce25f091b0ddfb96e"
     end
   end
 
@@ -78,7 +78,10 @@ class PsuctlPreview < Formula
   end
 
   test do
-    %w[THIRD-PARTY-NOTICES.txt assets/psuctl.svg notices/dotnet-runtime.txt notices/system.io.ports.txt].each do |file|
+    %w[
+      THIRD-PARTY-NOTICES.txt assets/psuctl.svg
+      notices/dotnet-runtime.txt notices/system.io.ports.txt notices/modelcontextprotocol.txt
+    ].each do |file|
       assert_predicate prefix/file, :size?
     end
 
